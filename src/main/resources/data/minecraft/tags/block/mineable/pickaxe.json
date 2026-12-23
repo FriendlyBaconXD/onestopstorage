@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "onestopstorage:controller",
+    "onestopstorage:cable",
+    "onestopstorage:storage_unit",
+    "onestopstorage:terminal"
+  ]
+}

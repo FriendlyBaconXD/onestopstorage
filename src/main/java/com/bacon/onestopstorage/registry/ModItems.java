@@ -1,0 +1,18 @@
+package com.bacon.onestopstorage.registry;
+
+import com.bacon.onestopstorage.OneStopStorage;
+import net.minecraft.world.item.BlockItem;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(OneStopStorage.MODID);
+
+    public static final DeferredItem<BlockItem> CONTROLLER = ITEMS.registerSimpleBlockItem("controller", ModBlocks.CONTROLLER);
+    public static final DeferredItem<BlockItem> CABLE = ITEMS.registerSimpleBlockItem("cable", ModBlocks.CABLE);
+    public static final DeferredItem<BlockItem> STORAGE_UNIT = ITEMS.registerSimpleBlockItem("storage_unit", ModBlocks.STORAGE_UNIT);
+    public static final DeferredItem<BlockItem> TERMINAL = ITEMS.registerSimpleBlockItem("terminal", ModBlocks.TERMINAL);
+
+    private ModItems() {
+    }
+}
