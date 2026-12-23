@@ -7,6 +7,9 @@
   "block.onestopstorage.drawer": "Storage Drawer",
   "block.onestopstorage.barrel": "Storage Barrel",
   "block.onestopstorage.interface": "Storage Interface",
+  "block.onestopstorage.drive": "Storage Drive",
+  "item.onestopstorage.storage_cell": "Storage Cell",
+  "tooltip.onestopstorage.storage_cell": "%s items, %s/%s types",
   "item.onestopstorage.backpack": "Backpack",
   "item.onestopstorage.network_card": "Network Card",
   "tooltip.onestopstorage.network_card.bound": "Bound to %s",
@@ -16,6 +19,7 @@
   "container.onestopstorage.storage_unit": "Storage Unit",
   "container.onestopstorage.barrel": "Storage Barrel",
   "container.onestopstorage.backpack": "Backpack",
+  "container.onestopstorage.drive": "Storage Drive",
   "gui.onestopstorage.search": "Search items...",
   "gui.onestopstorage.deposit_all": "Deposit inventory"
 }

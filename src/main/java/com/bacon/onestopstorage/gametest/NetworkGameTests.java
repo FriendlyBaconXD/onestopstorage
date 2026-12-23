@@ -2,7 +2,10 @@ package com.bacon.onestopstorage.gametest;
 
 import com.bacon.onestopstorage.blockentity.BarrelBlockEntity;
 import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
+import com.bacon.onestopstorage.blockentity.DriveBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
+import com.bacon.onestopstorage.item.BackpackContainer;
+import com.bacon.onestopstorage.item.StorageCellItem;
 import com.bacon.onestopstorage.menu.BackpackMenu;
 import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
@@ -334,6 +337,54 @@ public final class NetworkGameTests {
         menu.quickMoveStack(player, 0);
         if (unit.getItemHandler().getStackInSlot(1).getCount() != 4) {
             helper.fail("remote terminal did not deposit redstone");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void driveExposesCellContents(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(0, 0, 0), ModBlocks.CONTROLLER.get());
+        BlockPos cablePos = new BlockPos(1, 0, 0);
+        helper.setBlock(cablePos, ModBlocks.CABLE.get());
+        BlockPos drivePos = new BlockPos(1, 0, 1);
+        helper.setBlock(drivePos, ModBlocks.DRIVE.get());
+
+        ItemStack cell = new ItemStack(ModItems.STORAGE_CELL.get());
+        BackpackContainer container = new BackpackContainer(cell, StorageCellItem.SLOTS);
+        container.setItem(0, new ItemStack(Items.LAPIS_LAZULI, 16));
+        container.setChanged();
+
+        DriveBlockEntity drive = helper.getBlockEntity(drivePos);
+        drive.getCellHandler().setStackInSlot(0, cell);
+
+        StorageNetwork network = StorageNetwork.resolve(helper.getLevel(), helper.absolutePos(cablePos));
+        if (network == null || !network.contains(new ItemStack(Items.LAPIS_LAZULI))) {
+            helper.fail("cell contents are not indexed by the network");
+            return;
+        }
+        ItemStack taken = network.withdraw(new ItemStack(Items.LAPIS_LAZULI), 6);
+        if (taken.getCount() != 6) {
+            helper.fail("withdrew " + taken.getCount() + " lapis instead of 6");
+            return;
+        }
+        if (!network.insert(new ItemStack(Items.LAPIS_LAZULI, 4)).isEmpty()) {
+            helper.fail("insert of lapis was refused");
+            return;
+        }
+
+        ItemStack cellAfter = drive.getCellHandler().getStackInSlot(0);
+        ItemContainerContents contents = cellAfter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        NonNullList<ItemStack> stored = NonNullList.withSize(StorageCellItem.SLOTS, ItemStack.EMPTY);
+        contents.copyInto(stored);
+        int lapis = 0;
+        for (ItemStack stack : stored) {
+            if (stack.is(Items.LAPIS_LAZULI)) {
+                lapis += stack.getCount();
+            }
+        }
+        if (lapis != 14) {
+            helper.fail("cell should hold 14 lapis (16 - 6 + 4), holds " + lapis);
             return;
         }
         helper.succeed();

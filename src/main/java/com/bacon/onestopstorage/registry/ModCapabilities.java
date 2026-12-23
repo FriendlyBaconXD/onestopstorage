@@ -13,6 +13,8 @@ public final class ModCapabilities {
                 (blockEntity, side) -> blockEntity.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.INTERFACE.get(),
                 (blockEntity, side) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.DRIVE.get(),
+                (blockEntity, side) -> blockEntity.getItemHandler());
     }
 
     private ModCapabilities() {

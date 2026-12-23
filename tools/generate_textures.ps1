@@ -221,6 +221,24 @@ $textures = @{
         'KMMMMMMMMMMMMMMK',
         'KKKKKKKKKKKKKKKK'
     )
+    'drive' = @(
+        'KKKKKKKKKKKKKKKK',
+        'KMMMMMMMMMMMMMMK',
+        'KMSSSSSSSSSSSSMK',
+        'KMSKKKKKKKKKKSMK',
+        'KMSKDDDDDDDDKSMK',
+        'KMSKDRRRRRRDKSMK',
+        'KMSKDDDDDDDDKSMK',
+        'KMSKKKKKKKKKKSMK',
+        'KMSKKKKKKKKKKSMK',
+        'KMSKDDDDDDDDKSMK',
+        'KMSKDRRRRRRDKSMK',
+        'KMSKDDDDDDDDKSMK',
+        'KMSKKKKKKKKKKSMK',
+        'KMSSSSSSSSSSSSMK',
+        'KMMMMMMMMMMMMMMK',
+        'KKKKKKKKKKKKKKKK'
+    )
 }
 
 $itemTextures = @{
@@ -256,6 +274,24 @@ $itemTextures = @{
         '..KMMMMMMMMMMK..',
         '..KKKKKKKKKKKK..',
         '................',
+        '................',
+        '................',
+        '................'
+    )
+    'storage_cell' = @(
+        '................',
+        '................',
+        '..KKKKKKKKKKKK..',
+        '..KMMMMMMMMMMK..',
+        '..KMSSSSSSSSMK..',
+        '..KMSHHHHHHSMK..',
+        '..KMSHRRRRHSMK..',
+        '..KMSHRWWRHSMK..',
+        '..KMSHRRRRHSMK..',
+        '..KMSHHHHHHSMK..',
+        '..KMSSSSSSSSMK..',
+        '..KMMMMMMMMMMK..',
+        '..KKKKKKKKKKKK..',
         '................',
         '................',
         '................'

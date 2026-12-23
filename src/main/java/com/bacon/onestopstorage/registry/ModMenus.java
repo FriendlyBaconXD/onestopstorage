@@ -3,6 +3,7 @@ package com.bacon.onestopstorage.registry;
 import com.bacon.onestopstorage.OneStopStorage;
 import com.bacon.onestopstorage.menu.BackpackMenu;
 import com.bacon.onestopstorage.menu.BarrelMenu;
+import com.bacon.onestopstorage.menu.DriveMenu;
 import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +26,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<BackpackMenu>> BACKPACK =
             MENUS.register("backpack", () -> IMenuTypeExtension.create(BackpackMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<DriveMenu>> DRIVE =
+            MENUS.register("drive", () -> IMenuTypeExtension.create(DriveMenu::new));
 
     private ModMenus() {
     }

@@ -4,6 +4,7 @@ import com.bacon.onestopstorage.OneStopStorage;
 import com.bacon.onestopstorage.blockentity.BarrelBlockEntity;
 import com.bacon.onestopstorage.blockentity.ControllerBlockEntity;
 import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
+import com.bacon.onestopstorage.blockentity.DriveBlockEntity;
 import com.bacon.onestopstorage.blockentity.InterfaceBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
 import com.bacon.onestopstorage.blockentity.TerminalBlockEntity;
@@ -44,6 +45,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InterfaceBlockEntity>> INTERFACE =
             BLOCK_ENTITIES.register("interface", () -> BlockEntityType.Builder
                     .of(InterfaceBlockEntity::new, ModBlocks.INTERFACE.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DriveBlockEntity>> DRIVE =
+            BLOCK_ENTITIES.register("drive", () -> BlockEntityType.Builder
+                    .of(DriveBlockEntity::new, ModBlocks.DRIVE.get())
                     .build(null));
 
     private ModBlockEntities() {

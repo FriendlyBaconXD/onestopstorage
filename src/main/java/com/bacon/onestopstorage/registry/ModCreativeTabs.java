@@ -25,6 +25,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.INTERFACE.asItem());
                         output.accept(ModItems.BACKPACK.get());
                         output.accept(ModItems.NETWORK_CARD.get());
+                        output.accept(ModBlocks.DRIVE.asItem());
+                        output.accept(ModItems.STORAGE_CELL.get());
                     })
                     .build());
 

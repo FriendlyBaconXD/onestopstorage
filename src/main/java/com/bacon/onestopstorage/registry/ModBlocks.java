@@ -5,6 +5,7 @@ import com.bacon.onestopstorage.block.BarrelBlock;
 import com.bacon.onestopstorage.block.CableBlock;
 import com.bacon.onestopstorage.block.ControllerBlock;
 import com.bacon.onestopstorage.block.DrawerBlock;
+import com.bacon.onestopstorage.block.DriveBlock;
 import com.bacon.onestopstorage.block.InterfaceBlock;
 import com.bacon.onestopstorage.block.StorageUnitBlock;
 import com.bacon.onestopstorage.block.TerminalBlock;
@@ -43,6 +44,9 @@ public final class ModBlocks {
 
     public static final DeferredBlock<InterfaceBlock> INTERFACE = BLOCKS.register("interface",
             () -> new InterfaceBlock(machineProperties().strength(3.0F)));
+
+    public static final DeferredBlock<DriveBlock> DRIVE = BLOCKS.register("drive",
+            () -> new DriveBlock(machineProperties().strength(3.5F)));
 
     private static BlockBehaviour.Properties machineProperties() {
         return BlockBehaviour.Properties.of()

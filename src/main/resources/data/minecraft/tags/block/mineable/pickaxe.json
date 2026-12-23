@@ -5,6 +5,7 @@
     "onestopstorage:cable",
     "onestopstorage:storage_unit",
     "onestopstorage:terminal",
-    "onestopstorage:interface"
+    "onestopstorage:interface",
+    "onestopstorage:drive"
   ]
 }
