@@ -223,8 +223,28 @@ $textures = @{
     )
 }
 
-foreach ($name in $textures.Keys) {
-    $rows = $textures[$name]
+$itemTextures = @{
+    'backpack' = @(
+        '................',
+        '.....BBBBBB.....',
+        '....BccccccB....',
+        '...BcBBBBBcB....',
+        '...Bcc...ccB....',
+        '...BBBBBBBBBB...',
+        '...BLLLLLLLLB...',
+        '...BLccccccLB...',
+        '...BLcMMMMcLB...',
+        '...BLcMRRMcLB...',
+        '...BLccccccLB...',
+        '...BLLLLLLLLB...',
+        '...BBBBBBBBBB...',
+        '................',
+        '................',
+        '................'
+    )
+}
+
+function Write-Texture([string]$name, $rows, [string]$targetDir) {
     if ($rows.Count -ne 16) { throw "$name has $($rows.Count) rows, expected 16" }
     $bitmap = New-Object System.Drawing.Bitmap 16, 16
     for ($y = 0; $y -lt 16; $y++) {
@@ -241,8 +261,18 @@ foreach ($name in $textures.Keys) {
             }
         }
     }
-    $path = Join-Path $outDir "$name.png"
+    $path = Join-Path $targetDir "$name.png"
     $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
     $bitmap.Dispose()
     Write-Host "wrote $path"
+}
+
+foreach ($name in $textures.Keys) {
+    Write-Texture $name $textures[$name] $outDir
+}
+
+$itemOutDir = Join-Path $repoRoot "src\main\resources\assets\onestopstorage\textures\item"
+New-Item -ItemType Directory -Force -Path $itemOutDir | Out-Null
+foreach ($name in $itemTextures.Keys) {
+    Write-Texture $name $itemTextures[$name] $itemOutDir
 }

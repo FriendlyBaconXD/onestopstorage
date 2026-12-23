@@ -23,6 +23,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.DRAWER.asItem());
                         output.accept(ModBlocks.BARREL.asItem());
                         output.accept(ModBlocks.INTERFACE.asItem());
+                        output.accept(ModItems.BACKPACK.get());
                     })
                     .build());
 

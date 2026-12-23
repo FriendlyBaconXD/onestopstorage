@@ -1,6 +1,7 @@
 package com.bacon.onestopstorage.client;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.client.screen.BackpackScreen;
 import com.bacon.onestopstorage.client.screen.BarrelScreen;
 import com.bacon.onestopstorage.client.screen.StorageUnitScreen;
 import com.bacon.onestopstorage.client.screen.TerminalScreen;
@@ -29,6 +30,7 @@ public final class ClientEvents {
         event.register(ModMenus.TERMINAL.get(), TerminalScreen::new);
         event.register(ModMenus.STORAGE_UNIT.get(), StorageUnitScreen::new);
         event.register(ModMenus.BARREL.get(), BarrelScreen::new);
+        event.register(ModMenus.BACKPACK.get(), BackpackScreen::new);
     }
 
     @SubscribeEvent

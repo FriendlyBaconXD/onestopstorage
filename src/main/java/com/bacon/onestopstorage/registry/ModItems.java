@@ -1,7 +1,9 @@
 package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.item.BackpackItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -15,6 +17,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DRAWER = ITEMS.registerSimpleBlockItem("drawer", ModBlocks.DRAWER);
     public static final DeferredItem<BlockItem> BARREL = ITEMS.registerSimpleBlockItem("barrel", ModBlocks.BARREL);
     public static final DeferredItem<BlockItem> INTERFACE = ITEMS.registerSimpleBlockItem("interface", ModBlocks.INTERFACE);
+
+    public static final DeferredItem<BackpackItem> BACKPACK = ITEMS.registerItem("backpack",
+            BackpackItem::new, new Item.Properties().stacksTo(1));
 
     private ModItems() {
     }

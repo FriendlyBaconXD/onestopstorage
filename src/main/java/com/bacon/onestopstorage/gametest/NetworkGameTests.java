@@ -3,17 +3,23 @@ package com.bacon.onestopstorage.gametest;
 import com.bacon.onestopstorage.blockentity.BarrelBlockEntity;
 import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
+import com.bacon.onestopstorage.menu.BackpackMenu;
 import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import com.bacon.onestopstorage.network.StorageNetwork;
 import com.bacon.onestopstorage.registry.ModBlocks;
+import com.bacon.onestopstorage.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -255,6 +261,38 @@ public final class NetworkGameTests {
         ItemStack taken = network.withdraw(new ItemStack(Items.APPLE), 4);
         if (taken.getCount() != 4 || barrel.getItemHandler().getStackInSlot(0).getCount() != 5) {
             helper.fail("barrel withdraw failed");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void backpackStoresItemsInDataComponent(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().setItem(0, new ItemStack(ModItems.BACKPACK.get()));
+
+        BackpackMenu menu = new BackpackMenu(0, player.getInventory(), InteractionHand.MAIN_HAND);
+        player.getInventory().setItem(9, new ItemStack(Items.STONE, 5));
+
+        // Player inventory slot 9 is menu slot SLOTS.
+        menu.quickMoveStack(player, BackpackMenu.SLOTS);
+
+        ItemStack backpack = player.getInventory().getItem(0);
+        ItemContainerContents contents = backpack.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        NonNullList<ItemStack> stored = NonNullList.withSize(BackpackMenu.SLOTS, ItemStack.EMPTY);
+        contents.copyInto(stored);
+        int stone = 0;
+        for (ItemStack stack : stored) {
+            if (stack.is(Items.STONE)) {
+                stone += stack.getCount();
+            }
+        }
+        if (stone != 5) {
+            helper.fail("backpack should hold 5 stone, holds " + stone);
+            return;
+        }
+        if (!player.getInventory().getItem(9).isEmpty()) {
+            helper.fail("player slot should be empty after quick move");
             return;
         }
         helper.succeed();
