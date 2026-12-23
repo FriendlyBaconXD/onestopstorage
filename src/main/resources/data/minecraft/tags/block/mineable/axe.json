@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "onestopstorage:drawer"
+    "onestopstorage:drawer",
+    "onestopstorage:barrel"
   ]
 }

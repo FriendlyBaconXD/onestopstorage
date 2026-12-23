@@ -1,5 +1,6 @@
 package com.bacon.onestopstorage.gametest;
 
+import com.bacon.onestopstorage.blockentity.BarrelBlockEntity;
 import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
 import com.bacon.onestopstorage.menu.StorageUnitMenu;
@@ -14,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 
 @GameTestHolder("onestopstorage")
@@ -178,6 +180,81 @@ public final class NetworkGameTests {
         }
         if (unit.getItemHandler().getStackInSlot(0).getCount() != 3) {
             helper.fail("unit should hold 3 diamonds");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void chestThroughInterfaceIsIndexedAndWithdrawable(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(0, 0, 0), ModBlocks.CONTROLLER.get());
+        BlockPos cablePos = new BlockPos(1, 0, 0);
+        helper.setBlock(cablePos, ModBlocks.CABLE.get());
+        BlockPos terminalPos = new BlockPos(2, 0, 0);
+        helper.setBlock(terminalPos, ModBlocks.TERMINAL.get());
+
+        // Interface sits above the cable, facing south into a vanilla chest.
+        BlockPos interfacePos = new BlockPos(1, 1, 0);
+        helper.setBlock(interfacePos, ModBlocks.INTERFACE.get().defaultBlockState()
+                .setValue(com.bacon.onestopstorage.block.InterfaceBlock.FACING, net.minecraft.core.Direction.SOUTH));
+        BlockPos chestPos = new BlockPos(1, 1, 1);
+        helper.setBlock(chestPos, net.minecraft.world.level.block.Blocks.CHEST);
+
+        ChestBlockEntity chest = helper.getBlockEntity(chestPos);
+        chest.setItem(0, new ItemStack(Items.GOLD_INGOT, 12));
+
+        StorageNetwork network = StorageNetwork.resolve(helper.getLevel(), helper.absolutePos(terminalPos));
+        if (network == null) {
+            helper.fail("no network found through the interface");
+            return;
+        }
+        if (!network.contains(new ItemStack(Items.GOLD_INGOT))) {
+            var iface = (com.bacon.onestopstorage.blockentity.InterfaceBlockEntity) helper.getBlockEntity(interfacePos);
+            var target = iface.getTargetHandler();
+            var facing = iface.getBlockState().getValue(com.bacon.onestopstorage.block.InterfaceBlock.FACING);
+            var targetPos = helper.absolutePos(interfacePos.relative(facing));
+            helper.fail("chest contents are not indexed; providers=" + network.providers().size()
+                    + " facing=" + facing
+                    + " targetBlock=" + helper.getLevel().getBlockState(targetPos)
+                    + " targetBE=" + helper.getLevel().getBlockEntity(targetPos)
+                    + " target=" + target);
+            return;
+        }
+        ItemStack taken = network.withdraw(new ItemStack(Items.GOLD_INGOT), 5);
+        if (taken.getCount() != 5) {
+            helper.fail("withdrew " + taken.getCount() + " gold instead of 5");
+            return;
+        }
+        if (chest.getItem(0).getCount() != 7) {
+            helper.fail("chest should have 7 gold left, has " + chest.getItem(0).getCount());
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void barrelIsAProvider(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(0, 0, 0), ModBlocks.CONTROLLER.get());
+        BlockPos cablePos = new BlockPos(1, 0, 0);
+        helper.setBlock(cablePos, ModBlocks.CABLE.get());
+        BlockPos barrelPos = new BlockPos(1, 0, 1);
+        helper.setBlock(barrelPos, ModBlocks.BARREL.get());
+
+        BarrelBlockEntity barrel = helper.getBlockEntity(barrelPos);
+        barrel.getItemHandler().setStackInSlot(0, new ItemStack(Items.APPLE, 9));
+
+        StorageNetwork network = StorageNetwork.resolve(helper.getLevel(), helper.absolutePos(cablePos));
+        if (network == null) {
+            helper.fail("no network found");
+            return;
+        }
+        if (!network.contains(new ItemStack(Items.APPLE))) {
+            helper.fail("barrel contents are not indexed");
+            return;
+        }
+        ItemStack taken = network.withdraw(new ItemStack(Items.APPLE), 4);
+        if (taken.getCount() != 4 || barrel.getItemHandler().getStackInSlot(0).getCount() != 5) {
+            helper.fail("barrel withdraw failed");
             return;
         }
         helper.succeed();

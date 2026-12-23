@@ -1,8 +1,10 @@
 package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.blockentity.BarrelBlockEntity;
 import com.bacon.onestopstorage.blockentity.ControllerBlockEntity;
 import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
+import com.bacon.onestopstorage.blockentity.InterfaceBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
 import com.bacon.onestopstorage.blockentity.TerminalBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -32,6 +34,16 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawerBlockEntity>> DRAWER =
             BLOCK_ENTITIES.register("drawer", () -> BlockEntityType.Builder
                     .of(DrawerBlockEntity::new, ModBlocks.DRAWER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BarrelBlockEntity>> BARREL =
+            BLOCK_ENTITIES.register("barrel", () -> BlockEntityType.Builder
+                    .of(BarrelBlockEntity::new, ModBlocks.BARREL.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InterfaceBlockEntity>> INTERFACE =
+            BLOCK_ENTITIES.register("interface", () -> BlockEntityType.Builder
+                    .of(InterfaceBlockEntity::new, ModBlocks.INTERFACE.get())
                     .build(null));
 
     private ModBlockEntities() {

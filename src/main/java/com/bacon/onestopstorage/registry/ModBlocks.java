@@ -1,9 +1,11 @@
 package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.block.BarrelBlock;
 import com.bacon.onestopstorage.block.CableBlock;
 import com.bacon.onestopstorage.block.ControllerBlock;
 import com.bacon.onestopstorage.block.DrawerBlock;
+import com.bacon.onestopstorage.block.InterfaceBlock;
 import com.bacon.onestopstorage.block.StorageUnitBlock;
 import com.bacon.onestopstorage.block.TerminalBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -32,6 +34,15 @@ public final class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(2.5F)
                     .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<BarrelBlock> BARREL = BLOCKS.register("barrel",
+            () -> new BarrelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<InterfaceBlock> INTERFACE = BLOCKS.register("interface",
+            () -> new InterfaceBlock(machineProperties().strength(3.0F)));
 
     private static BlockBehaviour.Properties machineProperties() {
         return BlockBehaviour.Properties.of()

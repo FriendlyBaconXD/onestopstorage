@@ -167,6 +167,60 @@ $textures = @{
         'BLLLLLLLLLLLLLLB',
         'BBBBBBBBBBBBBBBB'
     )
+    'barrel_side' = @(
+        'BBBBBBBBBBBBBBBB',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'MMMMMMMMMMMMMMMM',
+        'MSSSSSSSSSSSSSSM',
+        'MMMMMMMMMMMMMMMM',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'BccLLccLLccLLccB',
+        'MMMMMMMMMMMMMMMM',
+        'MSSSSSSSSSSSSSSM',
+        'MMMMMMMMMMMMMMMM',
+        'BBBBBBBBBBBBBBBB'
+    )
+    'barrel_top' = @(
+        'BBBBBBBBBBBBBBBB',
+        'BLLLLLLLLLLLLLLB',
+        'BLccccccccccccLB',
+        'BLcMMMMMMMMMMcLB',
+        'BLcMSSSSSSSSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSccccccSMcLB',
+        'BLcMSSSSSSSSMcLB',
+        'BLcMMMMMMMMMMcLB',
+        'BLccccccccccccLB',
+        'BLLLLLLLLLLLLLLB',
+        'BBBBBBBBBBBBBBBB'
+    )
+    'storage_interface' = @(
+        'KKKKKKKKKKKKKKKK',
+        'KMMMMMMMMMMMMMMK',
+        'KMSHHHHHHHHHHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDRRRRDDHSMK',
+        'KMSHDDRRRRDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHDDDDDDDDHSMK',
+        'KMSHHHHHHHHHHSMK',
+        'KMMMMMMMMMMMMMMK',
+        'KKKKKKKKKKKKKKKK'
+    )
 }
 
 foreach ($name in $textures.Keys) {

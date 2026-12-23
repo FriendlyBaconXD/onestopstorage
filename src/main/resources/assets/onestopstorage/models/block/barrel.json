@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "onestopstorage:block/barrel_top",
+    "side": "onestopstorage:block/barrel_side",
+    "bottom": "onestopstorage:block/barrel_top"
+  }
+}

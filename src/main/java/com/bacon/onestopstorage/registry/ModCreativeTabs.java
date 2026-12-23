@@ -21,6 +21,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.STORAGE_UNIT.asItem());
                         output.accept(ModBlocks.TERMINAL.asItem());
                         output.accept(ModBlocks.DRAWER.asItem());
+                        output.accept(ModBlocks.BARREL.asItem());
+                        output.accept(ModBlocks.INTERFACE.asItem());
                     })
                     .build());
 

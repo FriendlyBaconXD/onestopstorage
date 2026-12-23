@@ -13,6 +13,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> STORAGE_UNIT = ITEMS.registerSimpleBlockItem("storage_unit", ModBlocks.STORAGE_UNIT);
     public static final DeferredItem<BlockItem> TERMINAL = ITEMS.registerSimpleBlockItem("terminal", ModBlocks.TERMINAL);
     public static final DeferredItem<BlockItem> DRAWER = ITEMS.registerSimpleBlockItem("drawer", ModBlocks.DRAWER);
+    public static final DeferredItem<BlockItem> BARREL = ITEMS.registerSimpleBlockItem("barrel", ModBlocks.BARREL);
+    public static final DeferredItem<BlockItem> INTERFACE = ITEMS.registerSimpleBlockItem("interface", ModBlocks.INTERFACE);
 
     private ModItems() {
     }

@@ -4,6 +4,7 @@
     "onestopstorage:controller",
     "onestopstorage:cable",
     "onestopstorage:storage_unit",
-    "onestopstorage:terminal"
+    "onestopstorage:terminal",
+    "onestopstorage:interface"
   ]
 }

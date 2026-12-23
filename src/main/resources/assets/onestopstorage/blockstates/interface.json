@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": { "model": "onestopstorage:block/interface" },
+    "facing=up": { "model": "onestopstorage:block/interface" },
+    "facing=north": { "model": "onestopstorage:block/interface" },
+    "facing=south": { "model": "onestopstorage:block/interface" },
+    "facing=west": { "model": "onestopstorage:block/interface" },
+    "facing=east": { "model": "onestopstorage:block/interface" }
+  }
+}
