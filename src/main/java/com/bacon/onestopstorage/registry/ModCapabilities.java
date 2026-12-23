@@ -7,6 +7,8 @@ public final class ModCapabilities {
     public static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STORAGE_UNIT.get(),
                 (blockEntity, side) -> blockEntity.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.DRAWER.get(),
+                (blockEntity, side) -> blockEntity.getItemHandler());
     }
 
     private ModCapabilities() {

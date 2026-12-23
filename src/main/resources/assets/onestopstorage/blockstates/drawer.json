@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "onestopstorage:block/drawer" },
+    "facing=east": { "model": "onestopstorage:block/drawer", "y": 90 },
+    "facing=south": { "model": "onestopstorage:block/drawer", "y": 180 },
+    "facing=west": { "model": "onestopstorage:block/drawer", "y": 270 }
+  }
+}

@@ -4,7 +4,9 @@
   "block.onestopstorage.cable": "Storage Cable",
   "block.onestopstorage.storage_unit": "Storage Unit",
   "block.onestopstorage.terminal": "Storage Terminal",
+  "block.onestopstorage.drawer": "Storage Drawer",
   "container.onestopstorage.terminal": "Storage Terminal",
+  "container.onestopstorage.storage_unit": "Storage Unit",
   "gui.onestopstorage.search": "Search items...",
   "gui.onestopstorage.deposit_all": "Deposit inventory"
 }

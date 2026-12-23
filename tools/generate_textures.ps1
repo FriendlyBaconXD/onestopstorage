@@ -16,6 +16,10 @@ $palette = @{
     'S' = '#565A63'
     'H' = '#6A6F7A'
     'P' = '#4E525C'
+    'B' = '#3E2C1C'
+    'c' = '#5C422A'
+    'L' = '#7A5A38'
+    'E' = '#2A1D12'
 }
 
 $textures = @{
@@ -108,6 +112,60 @@ $textures = @{
         'KKKKKKKKKKKKKKKK',
         '................',
         '................'
+    )
+    'drawer_front' = @(
+        'BBBBBBBBBBBBBBBB',
+        'BLccccccccccccLB',
+        'BcBBBBBBBBBBBBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBEEEEEEEEEEBcB',
+        'BcBBBBBBBBBBBBcB',
+        'BLccccccccccccLB',
+        'BBBBBBBBBBBBBBBB',
+        'BBBBBBBBBBBBBBBB'
+    )
+    'drawer_side' = @(
+        'BBBBBBBBBBBBBBBB',
+        'BccccccccccccccB',
+        'BcLLLLLLLLLLLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLLLLLLLLLLLcB',
+        'BcLLLLLLLLLLLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLLLLLLLLLLLcB',
+        'BcLLLLLLLLLLLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLccccccccLLcB',
+        'BcLLLLLLLLLLLLcB',
+        'BccccccccccccccB',
+        'BBBBBBBBBBBBBBBB'
+    )
+    'drawer_top' = @(
+        'BBBBBBBBBBBBBBBB',
+        'BLLLLLLLLLLLLLLB',
+        'BLccccccccccccLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLcLLLLLLLLLLcLB',
+        'BLccccccccccccLB',
+        'BLLLLLLLLLLLLLLB',
+        'BBBBBBBBBBBBBBBB'
     )
 }
 

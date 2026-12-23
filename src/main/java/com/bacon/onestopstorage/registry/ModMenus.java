@@ -1,6 +1,7 @@
 package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -13,6 +14,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<TerminalMenu>> TERMINAL =
             MENUS.register("terminal", () -> IMenuTypeExtension.create(TerminalMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<StorageUnitMenu>> STORAGE_UNIT =
+            MENUS.register("storage_unit", () -> IMenuTypeExtension.create(StorageUnitMenu::new));
 
     private ModMenus() {
     }

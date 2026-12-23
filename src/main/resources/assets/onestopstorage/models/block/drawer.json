@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "onestopstorage:block/drawer_top",
+    "front": "onestopstorage:block/drawer_front",
+    "side": "onestopstorage:block/drawer_side"
+  }
+}

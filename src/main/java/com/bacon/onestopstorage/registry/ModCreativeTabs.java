@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.CABLE.asItem());
                         output.accept(ModBlocks.STORAGE_UNIT.asItem());
                         output.accept(ModBlocks.TERMINAL.asItem());
+                        output.accept(ModBlocks.DRAWER.asItem());
                     })
                     .build());
 

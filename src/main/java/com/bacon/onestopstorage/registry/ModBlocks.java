@@ -3,6 +3,7 @@ package com.bacon.onestopstorage.registry;
 import com.bacon.onestopstorage.OneStopStorage;
 import com.bacon.onestopstorage.block.CableBlock;
 import com.bacon.onestopstorage.block.ControllerBlock;
+import com.bacon.onestopstorage.block.DrawerBlock;
 import com.bacon.onestopstorage.block.StorageUnitBlock;
 import com.bacon.onestopstorage.block.TerminalBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -25,6 +26,12 @@ public final class ModBlocks {
 
     public static final DeferredBlock<TerminalBlock> TERMINAL = BLOCKS.register("terminal",
             () -> new TerminalBlock(machineProperties().strength(3.0F)));
+
+    public static final DeferredBlock<DrawerBlock> DRAWER = BLOCKS.register("drawer",
+            () -> new DrawerBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(2.5F)
+                    .sound(SoundType.WOOD)));
 
     private static BlockBehaviour.Properties machineProperties() {
         return BlockBehaviour.Properties.of()

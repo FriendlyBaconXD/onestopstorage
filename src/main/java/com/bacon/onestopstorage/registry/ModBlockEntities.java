@@ -2,6 +2,7 @@ package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
 import com.bacon.onestopstorage.blockentity.ControllerBlockEntity;
+import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
 import com.bacon.onestopstorage.blockentity.TerminalBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -26,6 +27,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerminalBlockEntity>> TERMINAL =
             BLOCK_ENTITIES.register("terminal", () -> BlockEntityType.Builder
                     .of(TerminalBlockEntity::new, ModBlocks.TERMINAL.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawerBlockEntity>> DRAWER =
+            BLOCK_ENTITIES.register("drawer", () -> BlockEntityType.Builder
+                    .of(DrawerBlockEntity::new, ModBlocks.DRAWER.get())
                     .build(null));
 
     private ModBlockEntities() {

@@ -12,6 +12,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CABLE = ITEMS.registerSimpleBlockItem("cable", ModBlocks.CABLE);
     public static final DeferredItem<BlockItem> STORAGE_UNIT = ITEMS.registerSimpleBlockItem("storage_unit", ModBlocks.STORAGE_UNIT);
     public static final DeferredItem<BlockItem> TERMINAL = ITEMS.registerSimpleBlockItem("terminal", ModBlocks.TERMINAL);
+    public static final DeferredItem<BlockItem> DRAWER = ITEMS.registerSimpleBlockItem("drawer", ModBlocks.DRAWER);
 
     private ModItems() {
     }

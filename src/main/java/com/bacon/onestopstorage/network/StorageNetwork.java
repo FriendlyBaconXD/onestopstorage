@@ -12,17 +12,15 @@ import java.util.Set;
 import javax.annotation.Nullable;
 
 import com.bacon.onestopstorage.block.ControllerBlock;
-import com.bacon.onestopstorage.block.StorageUnitBlock;
 import com.bacon.onestopstorage.block.TerminalBlock;
-import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * A view over everything connected to a single controller. Built on demand by
@@ -70,12 +68,12 @@ public final class StorageNetwork {
                 if (controllerPos == null) {
                     controllerPos = pos.immutable();
                 }
-            } else if (state.getBlock() instanceof StorageUnitBlock) {
-                if (level.getBlockEntity(pos) instanceof StorageUnitBlockEntity unit) {
-                    providers.add(new StorageProvider(pos.immutable(), unit.getItemHandler()));
-                }
             } else if (state.getBlock() instanceof TerminalBlock) {
                 terminals.add(pos.immutable());
+            }
+            IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
+            if (handler != null) {
+                providers.add(new StorageProvider(pos.immutable(), handler));
             }
             for (Direction direction : Direction.values()) {
                 BlockPos neighbor = pos.relative(direction);
@@ -157,17 +155,47 @@ public final class StorageNetwork {
     }
 
     /**
-     * Inserts into the network, filling existing stacks first.
+     * Inserts into the network following the drawer priority ladder: existing
+     * matching stacks everywhere first, then empty slots.
      *
      * @return the remainder that did not fit
      */
     public ItemStack insert(ItemStack stack) {
         ItemStack remainder = stack.copy();
         for (StorageProvider provider : this.providers) {
-            remainder = ItemHandlerHelper.insertItemStacked(provider.handler(), remainder, false);
+            remainder = insertIntoExisting(provider.handler(), remainder);
             if (remainder.isEmpty()) {
-                break;
+                return remainder;
             }
+        }
+        for (StorageProvider provider : this.providers) {
+            remainder = insertIntoEmpty(provider.handler(), remainder);
+            if (remainder.isEmpty()) {
+                return remainder;
+            }
+        }
+        return remainder;
+    }
+
+    private static ItemStack insertIntoExisting(IItemHandler handler, ItemStack stack) {
+        ItemStack remainder = stack;
+        for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+            ItemStack inSlot = handler.getStackInSlot(slot);
+            if (inSlot.isEmpty() || !ItemStack.isSameItemSameComponents(inSlot, remainder)) {
+                continue;
+            }
+            remainder = handler.insertItem(slot, remainder, false);
+        }
+        return remainder;
+    }
+
+    private static ItemStack insertIntoEmpty(IItemHandler handler, ItemStack stack) {
+        ItemStack remainder = stack;
+        for (int slot = 0; slot < handler.getSlots() && !remainder.isEmpty(); slot++) {
+            if (!handler.getStackInSlot(slot).isEmpty()) {
+                continue;
+            }
+            remainder = handler.insertItem(slot, remainder, false);
         }
         return remainder;
     }

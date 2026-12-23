@@ -1,6 +1,8 @@
 package com.bacon.onestopstorage.gametest;
 
+import com.bacon.onestopstorage.blockentity.DrawerBlockEntity;
 import com.bacon.onestopstorage.blockentity.StorageUnitBlockEntity;
+import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import com.bacon.onestopstorage.network.StorageNetwork;
 import com.bacon.onestopstorage.registry.ModBlocks;
@@ -94,6 +96,88 @@ public final class NetworkGameTests {
         }
         if (!player.getInventory().getItem(9).isEmpty()) {
             helper.fail("player slot should be empty after quick move");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void storageUnitMenuPagesAndQuickMoves(GameTestHelper helper) {
+        BlockPos unitPos = new BlockPos(0, 0, 0);
+        helper.setBlock(unitPos, ModBlocks.STORAGE_UNIT.get());
+        StorageUnitBlockEntity unit = helper.getBlockEntity(unitPos);
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        StorageUnitMenu menu = new StorageUnitMenu(0, player.getInventory(), unit);
+
+        // Paging: slot 0 of page 1 must map to handler slot 54.
+        unit.getItemHandler().setStackInSlot(54, new ItemStack(Items.DIRT, 2));
+        menu.setPage(1);
+        if (!menu.slots.get(0).getItem().is(Items.DIRT)) {
+            helper.fail("page 1 slot 0 should map to handler slot 54");
+            return;
+        }
+
+        // Quick move: first player slot (menu index VISIBLE) goes into the unit.
+        player.getInventory().setItem(9, new ItemStack(Items.STONE, 7));
+        menu.quickMoveStack(player, StorageUnitMenu.VISIBLE);
+        int stored = 0;
+        for (int slot = 0; slot < unit.getItemHandler().getSlots(); slot++) {
+            stored += unit.getItemHandler().getStackInSlot(slot).getCount();
+        }
+        // 2 dirt on slot 54 + 7 stone
+        if (stored != 9) {
+            helper.fail("expected 9 items in unit after quick move, got " + stored);
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void drawerPriorityInsert(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(0, 0, 0), ModBlocks.CONTROLLER.get());
+        BlockPos cablePos = new BlockPos(1, 0, 0);
+        helper.setBlock(cablePos, ModBlocks.CABLE.get());
+        BlockPos unitPos = new BlockPos(2, 0, 0);
+        helper.setBlock(unitPos, ModBlocks.STORAGE_UNIT.get());
+        BlockPos drawerPos = new BlockPos(1, 0, 1);
+        helper.setBlock(drawerPos, ModBlocks.DRAWER.get());
+
+        DrawerBlockEntity drawer = helper.getBlockEntity(drawerPos);
+        drawer.getItemHandler().setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 10));
+
+        StorageNetwork network = StorageNetwork.resolve(helper.getLevel(), helper.absolutePos(cablePos));
+        if (network == null) {
+            helper.fail("no network found");
+            return;
+        }
+
+        // Existing stacks win over empty slots: iron must land in the drawer.
+        if (!network.insert(new ItemStack(Items.IRON_INGOT, 5)).isEmpty()) {
+            helper.fail("iron was not accepted");
+            return;
+        }
+        if (drawer.getItemHandler().getStackInSlot(0).getCount() != 15) {
+            helper.fail("drawer should hold 15 iron, has " + drawer.getItemHandler().getStackInSlot(0).getCount());
+            return;
+        }
+        StorageUnitBlockEntity unit = helper.getBlockEntity(unitPos);
+        if (!unit.getItemHandler().getStackInSlot(0).isEmpty()) {
+            helper.fail("iron spilled into the storage unit");
+            return;
+        }
+
+        // A different item has no matching stack and goes to the unit's empty slot.
+        if (!network.insert(new ItemStack(Items.DIAMOND, 3)).isEmpty()) {
+            helper.fail("diamonds were not accepted");
+            return;
+        }
+        if (drawer.getItemHandler().getStackInSlot(0).getCount() != 15) {
+            helper.fail("drawer must keep holding only iron");
+            return;
+        }
+        if (unit.getItemHandler().getStackInSlot(0).getCount() != 3) {
+            helper.fail("unit should hold 3 diamonds");
             return;
         }
         helper.succeed();

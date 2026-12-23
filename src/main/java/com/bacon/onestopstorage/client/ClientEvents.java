@@ -1,15 +1,18 @@
 package com.bacon.onestopstorage.client;
 
 import com.bacon.onestopstorage.OneStopStorage;
+import com.bacon.onestopstorage.client.screen.StorageUnitScreen;
 import com.bacon.onestopstorage.client.screen.TerminalScreen;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import com.bacon.onestopstorage.net.IndexSyncPayload;
+import com.bacon.onestopstorage.registry.ModBlockEntities;
 import com.bacon.onestopstorage.registry.ModMenus;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -23,6 +26,12 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.TERMINAL.get(), TerminalScreen::new);
+        event.register(ModMenus.STORAGE_UNIT.get(), StorageUnitScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.DRAWER.get(), DrawerRenderer::new);
     }
 
     @SubscribeEvent
