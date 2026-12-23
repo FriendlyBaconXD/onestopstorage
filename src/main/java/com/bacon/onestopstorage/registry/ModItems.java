@@ -2,6 +2,7 @@ package com.bacon.onestopstorage.registry;
 
 import com.bacon.onestopstorage.OneStopStorage;
 import com.bacon.onestopstorage.item.BackpackItem;
+import com.bacon.onestopstorage.item.NetworkCardItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -20,6 +21,9 @@ public final class ModItems {
 
     public static final DeferredItem<BackpackItem> BACKPACK = ITEMS.registerItem("backpack",
             BackpackItem::new, new Item.Properties().stacksTo(1));
+
+    public static final DeferredItem<NetworkCardItem> NETWORK_CARD = ITEMS.registerItem("network_card",
+            NetworkCardItem::new, new Item.Properties().stacksTo(1));
 
     private ModItems() {
     }

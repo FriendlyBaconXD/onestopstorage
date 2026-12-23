@@ -5,6 +5,7 @@ import com.bacon.onestopstorage.registry.ModBlockEntities;
 import com.bacon.onestopstorage.registry.ModBlocks;
 import com.bacon.onestopstorage.registry.ModCapabilities;
 import com.bacon.onestopstorage.registry.ModCreativeTabs;
+import com.bacon.onestopstorage.registry.ModDataComponents;
 import com.bacon.onestopstorage.registry.ModItems;
 import com.bacon.onestopstorage.registry.ModMenus;
 import com.mojang.logging.LogUtils;
@@ -23,6 +24,7 @@ public final class OneStopStorage {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModDataComponents.DATA_COMPONENTS.register(modEventBus);
 
         modEventBus.addListener(ModCapabilities::register);
         modEventBus.addListener(ModPayloads::register);

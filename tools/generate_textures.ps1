@@ -242,6 +242,24 @@ $itemTextures = @{
         '................',
         '................'
     )
+    'network_card' = @(
+        '................',
+        '................',
+        '................',
+        '..KKKKKKKKKKKK..',
+        '..KMMMMMMMMMMK..',
+        '..KMSHHHHHHSMK..',
+        '..KMSHRRRRHSMK..',
+        '..KMSHRWWRHSMK..',
+        '..KMSHRRRRHSMK..',
+        '..KMSHHHHHHSMK..',
+        '..KMMMMMMMMMMK..',
+        '..KKKKKKKKKKKK..',
+        '................',
+        '................',
+        '................',
+        '................'
+    )
 }
 
 function Write-Texture([string]$name, $rows, [string]$targetDir) {

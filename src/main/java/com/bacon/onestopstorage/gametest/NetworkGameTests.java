@@ -8,9 +8,11 @@ import com.bacon.onestopstorage.menu.StorageUnitMenu;
 import com.bacon.onestopstorage.menu.TerminalMenu;
 import com.bacon.onestopstorage.network.StorageNetwork;
 import com.bacon.onestopstorage.registry.ModBlocks;
+import com.bacon.onestopstorage.registry.ModDataComponents;
 import com.bacon.onestopstorage.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
@@ -293,6 +295,45 @@ public final class NetworkGameTests {
         }
         if (!player.getInventory().getItem(9).isEmpty()) {
             helper.fail("player slot should be empty after quick move");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void boundNetworkCardAccessesNetworkRemotely(GameTestHelper helper) {
+        BlockPos controllerPos = new BlockPos(0, 0, 0);
+        helper.setBlock(controllerPos, ModBlocks.CONTROLLER.get());
+        helper.setBlock(new BlockPos(1, 0, 0), ModBlocks.CABLE.get());
+        BlockPos unitPos = new BlockPos(2, 0, 0);
+        helper.setBlock(unitPos, ModBlocks.STORAGE_UNIT.get());
+        StorageUnitBlockEntity unit = helper.getBlockEntity(unitPos);
+        unit.getItemHandler().setStackInSlot(0, new ItemStack(Items.EMERALD, 6));
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack card = new ItemStack(ModItems.NETWORK_CARD.get());
+        card.set(ModDataComponents.BOUND_CONTROLLER,
+                GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(controllerPos)));
+        player.getInventory().setItem(0, card);
+
+        GlobalPos binding = card.get(ModDataComponents.BOUND_CONTROLLER);
+        if (binding == null) {
+            helper.fail("card has no binding");
+            return;
+        }
+
+        StorageNetwork network = StorageNetwork.resolve(helper.getLevel(), binding.pos());
+        if (network == null || !network.contains(new ItemStack(Items.EMERALD))) {
+            helper.fail("bound card cannot see the network");
+            return;
+        }
+
+        // The remote terminal menu works from the controller with no terminal block nearby.
+        TerminalMenu menu = new TerminalMenu(0, player.getInventory(), binding.pos(), true);
+        player.getInventory().setItem(9, new ItemStack(Items.REDSTONE, 4));
+        menu.quickMoveStack(player, 0);
+        if (unit.getItemHandler().getStackInSlot(1).getCount() != 4) {
+            helper.fail("remote terminal did not deposit redstone");
             return;
         }
         helper.succeed();

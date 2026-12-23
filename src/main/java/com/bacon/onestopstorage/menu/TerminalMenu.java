@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import com.bacon.onestopstorage.block.ControllerBlock;
 import com.bacon.onestopstorage.net.IndexSyncPayload;
 import com.bacon.onestopstorage.network.StorageNetwork;
 import com.bacon.onestopstorage.registry.ModBlocks;
@@ -11,7 +12,9 @@ import com.bacon.onestopstorage.registry.ModMenus;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -33,24 +36,32 @@ public class TerminalMenu extends AbstractContainerMenu {
     public static final int PLAYER_INV_Y = 154;
     public static final int HOTBAR_Y = 212;
 
-    private final BlockPos terminalPos;
+    private final BlockPos anchorPos;
+    private final boolean remote;
     private final ContainerLevelAccess access;
     private List<ItemStack> entries = List.of();
 
     /** Client constructor, invoked through the menu type. */
     public TerminalMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf data) {
-        this(containerId, playerInventory, data.readBlockPos(), ContainerLevelAccess.NULL);
+        this(containerId, playerInventory, data.readBlockPos(), data.readBoolean(), ContainerLevelAccess.NULL);
     }
 
-    /** Server constructor. */
-    public TerminalMenu(int containerId, Inventory playerInventory, BlockPos terminalPos) {
-        this(containerId, playerInventory, terminalPos,
-                ContainerLevelAccess.create(playerInventory.player.level(), terminalPos));
+    /** Server constructor for a terminal block. */
+    public TerminalMenu(int containerId, Inventory playerInventory, BlockPos anchorPos) {
+        this(containerId, playerInventory, anchorPos, false,
+                ContainerLevelAccess.create(playerInventory.player.level(), anchorPos));
     }
 
-    private TerminalMenu(int containerId, Inventory playerInventory, BlockPos terminalPos, ContainerLevelAccess access) {
+    /** Server constructor for a wireless terminal anchored on a controller. */
+    public TerminalMenu(int containerId, Inventory playerInventory, BlockPos anchorPos, boolean remote) {
+        this(containerId, playerInventory, anchorPos, remote, ContainerLevelAccess.NULL);
+    }
+
+    private TerminalMenu(int containerId, Inventory playerInventory, BlockPos anchorPos, boolean remote,
+                         ContainerLevelAccess access) {
         super(ModMenus.TERMINAL.get(), containerId);
-        this.terminalPos = terminalPos;
+        this.anchorPos = anchorPos;
+        this.remote = remote;
         this.access = access;
 
         for (int row = 0; row < 3; row++) {
@@ -63,8 +74,25 @@ public class TerminalMenu extends AbstractContainerMenu {
         }
     }
 
+    /** Opens the grid and pushes an initial index snapshot. */
+    public static void open(ServerPlayer player, BlockPos anchor, boolean remote) {
+        player.openMenu(new SimpleMenuProvider(
+                        (containerId, inventory, p) -> new TerminalMenu(containerId, inventory, anchor, remote),
+                        Component.translatable("container.onestopstorage.terminal")),
+                buffer -> {
+                    buffer.writeBlockPos(anchor);
+                    buffer.writeBoolean(remote);
+                });
+        StorageNetwork network = StorageNetwork.resolve(player.level(), anchor);
+        PacketDistributor.sendToPlayer(player,
+                new IndexSyncPayload(network == null ? List.of() : network.snapshot()));
+    }
+
     @Override
     public boolean stillValid(Player player) {
+        if (this.remote) {
+            return player.level().getBlockState(this.anchorPos).getBlock() instanceof ControllerBlock;
+        }
         return stillValid(this.access, player, ModBlocks.TERMINAL.get());
     }
 
@@ -96,7 +124,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         if (target.isEmpty() || amount <= 0 || !this.stillValid(player)) {
             return;
         }
-        StorageNetwork network = StorageNetwork.resolve(player.level(), this.terminalPos);
+        StorageNetwork network = StorageNetwork.resolve(player.level(), this.anchorPos);
         if (network == null || !network.contains(target)) {
             return;
         }
@@ -114,7 +142,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         if (!this.stillValid(player)) {
             return;
         }
-        StorageNetwork network = StorageNetwork.resolve(player.level(), this.terminalPos);
+        StorageNetwork network = StorageNetwork.resolve(player.level(), this.anchorPos);
         if (network == null) {
             return;
         }
@@ -135,7 +163,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     }
 
     public void syncEntries(ServerPlayer player) {
-        StorageNetwork network = StorageNetwork.resolve(player.level(), this.terminalPos);
+        StorageNetwork network = StorageNetwork.resolve(player.level(), this.anchorPos);
         PacketDistributor.sendToPlayer(player,
                 new IndexSyncPayload(network == null ? List.of() : network.snapshot()));
     }
@@ -145,7 +173,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         if (player.level().isClientSide) {
             return null;
         }
-        return StorageNetwork.resolve(player.level(), this.terminalPos);
+        return StorageNetwork.resolve(player.level(), this.anchorPos);
     }
 
     public List<ItemStack> getEntries() {
