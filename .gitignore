@@ -1,0 +1,34 @@
+# Gradle
+build
+.gradle
+!gradle/wrapper/gradle-wrapper.jar
+
+# Runs
+run
+run-data
+runs
+
+# Eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# IDEA
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# VS Code
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other
+eclipse
