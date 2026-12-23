@@ -1,0 +1,17 @@
+{
+  "textures": { "particle": "onestopstorage:block/pipe" },
+  "elements": [
+    {
+      "from": [6, 10, 6],
+      "to": [10, 16, 10],
+      "faces": {
+        "down": { "texture": "onestopstorage:block/pipe" },
+        "up": { "texture": "onestopstorage:block/pipe" },
+        "north": { "texture": "onestopstorage:block/pipe" },
+        "south": { "texture": "onestopstorage:block/pipe" },
+        "west": { "texture": "onestopstorage:block/pipe" },
+        "east": { "texture": "onestopstorage:block/pipe" }
+      }
+    }
+  ]
+}

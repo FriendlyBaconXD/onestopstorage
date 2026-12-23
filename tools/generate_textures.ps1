@@ -55,6 +55,24 @@ $textures = @{
         '................',
         '................'
     )
+    'pipe' = @(
+        'MMMMMMMMMMMMMMMM',
+        'MSSSSSSSSSSSSSSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSHHHHHHHHHHHHSM',
+        'MSSSSSSSSSSSSSSM',
+        'MMMMMMMMMMMMMMMM'
+    )
     'storage_unit' = @(
         'KKKKKKKKKKKKKKKK',
         'KMMMMMMMMMMMMMMK',

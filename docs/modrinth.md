@@ -5,6 +5,9 @@ Status: **created as a draft on Modrinth** - do not publish until approved.
 - Project ID: `OD3NZgU8`
 - URL (not public while draft): https://modrinth.com/mod/bacons-one-stop-storage
 - License on the draft: All Rights Reserved (placeholder - change when decided)
+- Icon and featured gallery image uploaded (`art/icon.png`, `art/gallery_1.png`, made by `tools/generate_branding.ps1`)
+- Version uploaded: `0.1.0 - First Slice` (alpha, NeoForge, 1.21.1) - the project stays in draft until submitted for review
+- Disclosure set: `ai_content_code`
 
 ## Metadata
 

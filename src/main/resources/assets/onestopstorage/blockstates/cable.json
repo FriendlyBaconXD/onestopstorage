@@ -1,5 +1,11 @@
 {
-  "variants": {
-    "": { "model": "onestopstorage:block/cable" }
-  }
+  "multipart": [
+    { "apply": { "model": "onestopstorage:block/cable_core" } },
+    { "when": { "north": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_north" } },
+    { "when": { "south": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_south" } },
+    { "when": { "east": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_east" } },
+    { "when": { "west": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_west" } },
+    { "when": { "up": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_up" } },
+    { "when": { "down": "true" }, "apply": { "model": "onestopstorage:block/cable_arm_down" } }
+  ]
 }

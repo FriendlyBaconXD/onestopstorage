@@ -18,7 +18,7 @@ public final class ModBlocks {
             () -> new ControllerBlock(machineProperties().strength(3.5F)));
 
     public static final DeferredBlock<CableBlock> CABLE = BLOCKS.register("cable",
-            () -> new CableBlock(machineProperties().strength(1.5F)));
+            () -> new CableBlock(machineProperties().strength(1.5F).noOcclusion()));
 
     public static final DeferredBlock<StorageUnitBlock> STORAGE_UNIT = BLOCKS.register("storage_unit",
             () -> new StorageUnitBlock(machineProperties().strength(3.0F)));

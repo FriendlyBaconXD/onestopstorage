@@ -1,3 +1,6 @@
 {
-  "parent": "onestopstorage:block/cable"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "onestopstorage:block/cable"
+  }
 }
