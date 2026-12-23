@@ -1,6 +1,10 @@
 # Modrinth page draft
 
-Status: **draft only** - do not publish until approved.
+Status: **created as a draft on Modrinth** - do not publish until approved.
+
+- Project ID: `OD3NZgU8`
+- URL (not public while draft): https://modrinth.com/mod/bacons-one-stop-storage
+- License on the draft: All Rights Reserved (placeholder - change when decided)
 
 ## Metadata
 
